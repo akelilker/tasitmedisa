@@ -33,7 +33,8 @@
   var DOM = {};
   var monthlyTodoCloseTimer = null;
   var monthlyTodoBranchFilterId = 'all';
-  var MONTHLY_TODO_INTERACTION_REV = 6;
+  var monthlyTodoTypeFilterId = 'all';
+  var MONTHLY_TODO_INTERACTION_REV = 7;
   var monthlyTodoRowVehicleOpenInflight = false;
   var MONTHLY_TODO_HEADER_REV = 3;
 
@@ -1122,6 +1123,23 @@
     return type;
   }
 
+  function getMonthlyTodoTypeFilterGroup(task) {
+    var type = resolveMonthlyTodoTaskKind(task);
+    if (type === 'Sigorta' || type === 'Kasko' || type === 'Sigorta + Kasko') return 'sigorta';
+    if (type === 'Muayene' || type === 'Egzoz Muayene' || type === 'Muayene + Egzoz') return 'muayene';
+    if (type === 'K2 Belgesi') return 'k2';
+    if (type === 'Takograf') return 'takograf';
+    return '';
+  }
+
+  function monthlyTodoTaskMatchesTypeFilter(task) {
+    if (monthlyTodoTypeFilterId === 'all') return true;
+    return getMonthlyTodoTypeFilterGroup(task) === String(monthlyTodoTypeFilterId);
+  }
+
+  var MONTHLY_TODO_BRANCH_FILTER_ICON_SVG = '<svg class="monthly-todo-branch-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>';
+  var MONTHLY_TODO_TYPE_FILTER_ICON_SVG = '<svg class="monthly-todo-branch-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>';
+
   /** Aylık özet WhatsApp kısa link (/t/...) için görev tipi → kod. */
   function getMonthlyTodoDriverFeedbackShortCode(task) {
     var type = resolveMonthlyTodoTaskKind(task);
@@ -1535,7 +1553,7 @@
     }, true);
   }
 
-  function getMonthlyTodoBranchFilterHtml(branches) {
+  function getMonthlyTodoBranchFilterControlHtml(branches) {
     if (!isMainAppSessionGenelYonetici()) return '';
     var visibleBranches = Array.isArray(branches) ? branches : [];
     var selectedBranch = visibleBranches.find(function(branch) {
@@ -1547,10 +1565,10 @@
       ? (String(selectedBranch.name || '').trim() || 'İsimsiz Şube')
       : 'Tüm Şubeler';
     var triggerClass = 'monthly-todo-branch-filter-trigger' + (isFiltered ? ' is-filtered' : '');
-    var html = '<span class="monthly-todo-branch-filter">';
-    html += '<button type="button" class="' + triggerClass + '" title="Şube filtresi" aria-label="Şube filtresi: ' + escapeAttr(selectedLabel) + '" aria-haspopup="listbox" aria-expanded="false">';
-    html += '<span class="monthly-todo-branch-filter-label">' + escapeHtml(selectedLabel) + '</span>';
-    html += '<svg class="monthly-todo-branch-filter-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+    var ariaLabel = 'Şube filtresi: ' + selectedLabel;
+    var html = '<span>';
+    html += '<button type="button" class="' + triggerClass + '" title="' + escapeAttr(ariaLabel) + '" aria-label="' + escapeAttr(ariaLabel) + '" aria-haspopup="listbox" aria-expanded="false">';
+    html += MONTHLY_TODO_BRANCH_FILTER_ICON_SVG;
     html += '</button>';
     html += '<span class="monthly-todo-branch-filter-menu" role="listbox" aria-label="Şube filtresi" aria-hidden="true">';
     html += '<button type="button" class="monthly-todo-branch-filter-option' + (monthlyTodoBranchFilterId === 'all' ? ' selected' : '') + '" data-branch-id="all" role="option" aria-selected="' + (monthlyTodoBranchFilterId === 'all' ? 'true' : 'false') + '">Tüm Şubeler</button>';
@@ -1564,6 +1582,42 @@
     return html;
   }
 
+  function getMonthlyTodoTypeFilterControlHtml() {
+    var typeOptions = [
+      { id: 'all', label: 'Tüm Bildirimler' },
+      { id: 'sigorta', label: 'Sigorta / Kasko' },
+      { id: 'muayene', label: 'Muayene / Egzoz' },
+      { id: 'k2', label: 'K2 Belgesi' },
+      { id: 'takograf', label: 'Takograf' }
+    ];
+    var selected = typeOptions.find(function(option) {
+      return option.id === String(monthlyTodoTypeFilterId);
+    });
+    if (monthlyTodoTypeFilterId !== 'all' && !selected) monthlyTodoTypeFilterId = 'all';
+    if (!selected) selected = typeOptions[0];
+    var isFiltered = monthlyTodoTypeFilterId !== 'all';
+    var triggerClass = 'monthly-todo-branch-filter-trigger' + (isFiltered ? ' is-filtered' : '');
+    var ariaLabel = 'Bildirim filtresi: ' + selected.label;
+    var html = '<span>';
+    html += '<button type="button" class="' + triggerClass + '" title="' + escapeAttr(ariaLabel) + '" aria-label="' + escapeAttr(ariaLabel) + '" aria-haspopup="listbox" aria-expanded="false">';
+    html += MONTHLY_TODO_TYPE_FILTER_ICON_SVG;
+    html += '</button>';
+    html += '<span class="monthly-todo-branch-filter-menu" role="listbox" aria-label="Bildirim filtresi" aria-hidden="true">';
+    typeOptions.forEach(function(option) {
+      var optionSelected = option.id === String(monthlyTodoTypeFilterId);
+      html += '<button type="button" class="monthly-todo-branch-filter-option' + (optionSelected ? ' selected' : '') + '" data-type-id="' + escapeAttr(option.id) + '" role="option" aria-selected="' + (optionSelected ? 'true' : 'false') + '">' + escapeHtml(option.label) + '</button>';
+    });
+    html += '</span></span>';
+    return html;
+  }
+
+  function getMonthlyTodoHeaderFiltersHtml(branches) {
+    return '<span class="monthly-todo-branch-filter">' +
+      getMonthlyTodoBranchFilterControlHtml(branches) +
+      getMonthlyTodoTypeFilterControlHtml() +
+      '</span>';
+  }
+
   function monthlyTodoTableColHeaderHtml(branches) {
     var ariaHidden = isMainAppSessionGenelYonetici() ? '' : ' aria-hidden="true"';
     var html = '<div class="monthly-todo-col-header"' + ariaHidden + '>';
@@ -1573,7 +1627,7 @@
     html += '</span>';
     html += '<span class="monthly-todo-col-h">Kullanıcı</span>';
     html += '<span class="monthly-todo-col-h monthly-todo-col-h--desc">';
-    html += getMonthlyTodoBranchFilterHtml(branches);
+    html += getMonthlyTodoHeaderFiltersHtml(branches);
     html += '<span class="monthly-todo-col-h-line">Açıklama</span>';
     html += '</span>';
     html += '</div>';
@@ -1700,6 +1754,9 @@
     }
     var combinedRaw = dedupeMonthlyTodoOperationalTasks(filteredTasks);
     var displayTasks = buildMonthlyTodoMergedDisplayTasks(combinedRaw);
+    if (monthlyTodoTypeFilterId !== 'all') {
+      displayTasks = displayTasks.filter(monthlyTodoTaskMatchesTypeFilter);
+    }
     displayTasks.sort(function(a, b) {
       var da = typeof a.days === 'number' ? a.days : 9999;
       var db = typeof b.days === 'number' ? b.days : 9999;
@@ -1708,7 +1765,8 @@
       if (aPast !== bPast) return aPast ? -1 : 1;
       return da - db;
     });
-    if (!displayTasks.length && monthlyTodoBranchFilterId === 'all') {
+    var noActiveFilter = monthlyTodoBranchFilterId === 'all' && monthlyTodoTypeFilterId === 'all';
+    if (!displayTasks.length && noActiveFilter) {
       bodyEl.innerHTML = '<div class="monthly-todo-empty">Bu dönem için listelenecek tarih işlemi yok.</div>';
       return;
     }
@@ -1722,7 +1780,7 @@
         html += buildMonthlyTodoTaskRowHtml(t, userMap, typeDescriptionMap, branchNameMap);
       });
     } else {
-      html += '<div class="monthly-todo-empty">Seçilen şube için listelenecek tarih işlemi yok.</div>';
+      html += '<div class="monthly-todo-empty">Seçilen filtreler için listelenecek tarih işlemi yok.</div>';
     }
     html += '</div></div></div></div>';
     bodyEl.innerHTML = html;
@@ -1821,11 +1879,19 @@
 
   function closeMonthlyTodoBranchFilter(modalEl) {
     if (!modalEl) return;
-    var openFilterMenu = modalEl.querySelector('.monthly-todo-branch-filter-menu.open');
-    var openFilterTrigger = modalEl.querySelector('.monthly-todo-branch-filter-trigger[aria-expanded="true"]');
-    if (openFilterMenu && openFilterTrigger) {
-      setMonthlyTodoBranchFilterOpen(modalEl, openFilterTrigger, openFilterMenu, false);
-      return;
+    var openFilterMenus = modalEl.querySelectorAll('.monthly-todo-branch-filter-menu.open');
+    var i;
+    for (i = 0; i < openFilterMenus.length; i++) {
+      var openFilterMenu = openFilterMenus[i];
+      var openFilterTrigger = openFilterMenu.parentNode
+        ? openFilterMenu.parentNode.querySelector('.monthly-todo-branch-filter-trigger[aria-expanded="true"]')
+        : null;
+      if (openFilterTrigger) {
+        setMonthlyTodoBranchFilterOpen(modalEl, openFilterTrigger, openFilterMenu, false);
+      } else {
+        openFilterMenu.classList.remove('open');
+        openFilterMenu.setAttribute('aria-hidden', 'true');
+      }
     }
     modalEl.classList.remove('monthly-todo-filter-open');
   }
@@ -1856,14 +1922,19 @@
         ev.stopPropagation();
         var filterMenu = filterTrigger.parentNode.querySelector('.monthly-todo-branch-filter-menu');
         var willOpen = filterMenu && !filterMenu.classList.contains('open');
-        if (filterMenu) setMonthlyTodoBranchFilterOpen(modalEl, filterTrigger, filterMenu, willOpen);
+        closeMonthlyTodoBranchFilter(modalEl);
+        if (filterMenu && willOpen) setMonthlyTodoBranchFilterOpen(modalEl, filterTrigger, filterMenu, true);
         return;
       }
       var filterOption = target.closest('.monthly-todo-branch-filter-option');
       if (filterOption && modalEl.contains(filterOption)) {
         ev.preventDefault();
         ev.stopPropagation();
-        monthlyTodoBranchFilterId = filterOption.getAttribute('data-branch-id') || 'all';
+        if (filterOption.getAttribute('data-type-id') != null) {
+          monthlyTodoTypeFilterId = filterOption.getAttribute('data-type-id') || 'all';
+        } else {
+          monthlyTodoBranchFilterId = filterOption.getAttribute('data-branch-id') || 'all';
+        }
         closeMonthlyTodoBranchFilter(modalEl);
         renderMonthlyTodoModalContent();
         return;
