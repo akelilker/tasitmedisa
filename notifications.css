@@ -1689,12 +1689,14 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
   line-height: 1.2;
 }
 
-#monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter {
+#monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc > .monthly-todo-branch-filter {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 100%;
-  justify-content: center;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0;
   order: -1;
 }
 
@@ -1716,8 +1718,13 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 16px;
+  gap: 0;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -14px 0;
   padding: 0;
   border: 0;
   outline: 0;
@@ -1727,7 +1734,7 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  line-height: 0;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -1758,7 +1765,7 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
 #monthly-todo-modal .monthly-todo-branch-filter-trigger.is-filtered:hover,
 #monthly-todo-modal .monthly-todo-branch-filter-trigger.is-filtered:focus-visible,
 #monthly-todo-modal .monthly-todo-branch-filter-trigger.is-filtered[aria-expanded="true"] {
-  color: #a0aec0;
+  color: #4fd1c5;
 }
 
 #monthly-todo-modal .monthly-todo-branch-filter-trigger:focus-visible {
@@ -1859,23 +1866,27 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
     white-space: normal;
     line-height: 1.2;
   }
-  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter {
+  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc > .monthly-todo-branch-filter {
     position: absolute;
     top: -6px;
     right: 0;
-    width: 100%;
-    max-width: 100%;
-    min-height: 15px;
-    justify-content: flex-end;
-    order: -1;
-  }
-  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter-trigger {
     width: auto;
     max-width: 100%;
     min-height: 15px;
-    height: auto;
     justify-content: flex-end;
-    gap: 3px;
+    align-items: center;
+    gap: 0;
+    order: -1;
+  }
+  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter-trigger {
+    width: 44px;
+    max-width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    margin: -14px 0;
+    justify-content: center;
+    gap: 0;
   }
   #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter-trigger .monthly-todo-branch-filter-label {
     display: block;
@@ -2390,11 +2401,13 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
     gap: 0;
   }
 
-  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter {
+  #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc > .monthly-todo-branch-filter {
     position: static;
     width: 100%;
     max-width: 100%;
     justify-content: flex-end;
+    align-items: center;
+    gap: 0;
   }
 
   #monthly-todo-modal .monthly-todo-branch-filter {
@@ -2403,14 +2416,17 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
   }
 
   #monthly-todo-modal .monthly-todo-branch-filter-trigger {
-    min-height: 18px;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: -13px 0;
     font-size: 11px;
-    gap: 4px;
-    justify-content: flex-end;
+    gap: 0;
+    justify-content: center;
   }
 
   #monthly-todo-modal .monthly-todo-col-header .monthly-todo-col-h--desc .monthly-todo-branch-filter-trigger {
-    justify-content: flex-end;
+    justify-content: center;
   }
 
   #monthly-todo-modal .monthly-todo-branch-filter-trigger .monthly-todo-branch-filter-caret {
