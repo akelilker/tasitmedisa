@@ -197,7 +197,7 @@
 
 
 (function() {
-  const MEDISA_TASITLAR_MODULE_VERSION = '20261125.1';
+  const MEDISA_TASITLAR_MODULE_VERSION = '20261207.1';
   window.__medisaTasitlarModuleReady = false;
   window.__medisaTasitlarModuleVersion = MEDISA_TASITLAR_MODULE_VERSION;
 
@@ -9484,6 +9484,16 @@
         vehicleId: vehicleId,
         message: 'Bakım kaydı kaydedildi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: 'bakim',
+          vehicleId: vehicleId,
+          message: 'Bakım kaydı kaydedildi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -9564,6 +9574,16 @@
         vehicleId: vehicleId,
         message: 'Kaza kaydı kaydedildi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: 'kaza',
+          vehicleId: vehicleId,
+          message: 'Kaza kaydı kaydedildi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -9606,6 +9626,16 @@
         vehicleId: vehicleId,
         message: 'Trafik cezası kaydedildi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: 'ceza',
+          vehicleId: vehicleId,
+          message: 'Trafik cezası kaydedildi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -10122,6 +10152,16 @@
         vehicleId: vehicleId,
         message: 'Km bilgisi güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: 'km',
+          vehicleId: vehicleId,
+          message: 'Km bilgisi güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
