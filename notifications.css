@@ -1819,12 +1819,14 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #m
   margin-bottom: 0;
 }
 
-#monthly-todo-modal .monthly-todo-branch-filter-option:hover,
-#monthly-todo-modal .monthly-todo-branch-filter-option:focus-visible {
-  outline: 0;
-  color: #ffffff;
-  border-color: rgba(210, 218, 228, 0.72);
-  transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+  #monthly-todo-modal .monthly-todo-branch-filter-option:hover,
+  #monthly-todo-modal .monthly-todo-branch-filter-option:focus-visible {
+    outline: 0;
+    color: #ffffff;
+    border-color: rgba(210, 218, 228, 0.72);
+    transform: scale(1.04);
+  }
 }
 
 #monthly-todo-modal .monthly-todo-branch-filter-option.selected {

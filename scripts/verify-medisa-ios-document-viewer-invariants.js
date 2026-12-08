@@ -265,16 +265,16 @@ test('iOS kart İndir ikonu görünür; tıklama canonical viewer Kaydet/Paylaş
 });
 
 test('pin/SW chain', function() {
-  assert.match(tasitlar, /MEDISA_TASITLAR_MODULE_VERSION = '20261207\.1'/);
-  assert.match(scriptCore, /tasitlar:\s*'20261207\.1'/);
-  assert.match(sw, /CACHE_VERSION = 'medisa-v2\.424'/);
-  assert.match(read('index.html'), /script-core\.js\?v=20261208\.1/);
+  assert.match(tasitlar, /MEDISA_TASITLAR_MODULE_VERSION = '20261208\.2'/);
+  assert.match(scriptCore, /tasitlar:\s*'20261208\.2'/);
+  assert.match(sw, /CACHE_VERSION = 'medisa-v2\.425'/);
+  assert.match(read('index.html'), /script-core\.js\?v=20261208\.2/);
   const indexHtml = read('index.html');
   assert.match(indexHtml, /classList\.add\('medisa-ios27-pwa'\)/);
   assert.doesNotMatch(indexHtml, /major\s*>=\s*27/);
   assert.match(read('script-core.js'), /safariVer > osVer/);
   assert.match(read('script-core.js'), /isMedisaIOS27PWA[\s\S]{0,220}isIOSPWA\(\)/);
-  assert.match(read('index.html'), /style-core\.css\?v=20261208\.1/);
+  assert.match(read('index.html'), /style-core\.css\?v=20261208\.2/);
 });
 
 test('iOS 27+ status-bar meta gate (iOS 26 black-translucent korunur)', function() {
