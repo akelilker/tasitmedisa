@@ -1742,6 +1742,7 @@
   margin-bottom: 6px !important;
   max-height: min(320px, 50vh);
   overflow: hidden !important;
+  padding-top: 40px; /* sağ üst kapatma X için boşluk (mobilde arama satırında) */
 }
 #user-form-modal .user-vehicles-checkbox-list {
   max-height: 200px !important; /* 5 satır (~40px/satır), gerisi kaydırılır */
@@ -2919,6 +2920,18 @@
         bottom: 100% !important;
         margin-top: 0 !important;
         margin-bottom: 6px !important;
+        padding-top: 2px;
+    }
+    /* Mobil: açıkken arama en üstte (klavye açılınca liste üst kısmı kaymasın); X arama satırında */
+    #user-form-modal .user-vehicles-dropdown[aria-hidden="false"] {
+        display: flex !important;
+        flex-direction: column;
+    }
+    #user-form-modal .user-vehicles-search-wrap {
+        order: -1;
+        border-top: none !important;
+        border-bottom: 1px solid rgba(190, 200, 214, 0.18) !important;
+        padding-right: 46px !important;
     }
     /*
      * Ayarlar dişlisi (#settings-menu): mobilde tek genişlik kontratı (açık/kapalı dalgalanması yok).

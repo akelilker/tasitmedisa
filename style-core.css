@@ -298,6 +298,25 @@ body::-webkit-scrollbar,
   gap: 4px;
 }
 
+/* Açılır liste kapatma X: menü (position:absolute) içinde sağ üst, destructive kırmızı */
+.medisa-boxed-select-close {
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--theme-color);
+  cursor: pointer;
+}
+
 @media (hover: hover) {
   .medisa-boxed-select-option:hover,
   .medisa-boxed-select-option:focus-visible {
