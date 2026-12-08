@@ -1065,9 +1065,11 @@ textarea.form-input::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0
     padding: 0;
     transform: none;
 }
-.modal-column-left .form-section-inline:first-child .vehicle-type-btn:hover:not(.active) {
-    transform: scale(1.05);
-    transform-origin: bottom center;
+@media (hover: hover) and (pointer: fine) {
+    .modal-column-left .form-section-inline:first-child .vehicle-type-btn:hover:not(.active) {
+        transform: scale(1.05);
+        transform-origin: bottom center;
+    }
 }
 
 .modal-column-left .form-section:first-child { margin-bottom: 3px; }
@@ -1107,9 +1109,11 @@ textarea.form-input::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0
 }
 
 .vehicle-type-btn:hover { background: transparent; border: none; }
-.vehicle-type-btn:hover:not(.active) {
-    transform: scale(1.05);
-    transform-origin: bottom center;
+@media (hover: hover) and (pointer: fine) {
+    .vehicle-type-btn:hover:not(.active) {
+        transform: scale(1.05);
+        transform-origin: bottom center;
+    }
 }
 .vehicle-type-btn.active { background: transparent; border: none; }
 
@@ -2317,12 +2321,14 @@ textarea.form-input::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0
     font-weight: 600;
     transition: color 0.2s, opacity 0.2s, transform 0.2s ease;
 }
-.tramer-add-btn:hover {
-    background: transparent;
-    border: none;
-    opacity: 1;
-    color: var(--theme-color);
-    transform: scale(1.25);
+@media (hover: hover) and (pointer: fine) {
+    .tramer-add-btn:hover {
+        background: transparent;
+        border: none;
+        opacity: 1;
+        color: var(--theme-color);
+        transform: scale(1.25);
+    }
 }
 
 .tramer-remove-btn {
@@ -2343,12 +2349,14 @@ textarea.form-input::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0
     transition: color 0.2s, opacity 0.2s, transform 0.2s ease;
 }
 
-.tramer-remove-btn:hover {
-    background: transparent;
-    border: none;
-    color: var(--green);
-    opacity: 1;
-    transform: scale(1.15);
+@media (hover: hover) and (pointer: fine) {
+    .tramer-remove-btn:hover {
+        background: transparent;
+        border: none;
+        color: var(--green);
+        opacity: 1;
+        transform: scale(1.15);
+    }
 }
 
 /* === BOYA PARÇALARI SVG STİLLERİ === */

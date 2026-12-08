@@ -1009,13 +1009,15 @@ body::-webkit-scrollbar,
   font-weight: 500 !important;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
 }
-#branch-form-modal .settings-btn-delete:hover,
-#user-form-modal .settings-btn-delete:hover {
-  background: rgba(255, 77, 77, 0.1) !important;
-  border-color: #ff4d4d !important;
-  font-weight: 700 !important;
-  -webkit-text-stroke: 0.3px currentColor;
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  #branch-form-modal .settings-btn-delete:hover,
+  #user-form-modal .settings-btn-delete:hover {
+    background: rgba(255, 77, 77, 0.1) !important;
+    border-color: #ff4d4d !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.3px currentColor;
+    transform: scale(1.05);
+  }
 }
 
 /* Şube Düzenle / Kullanıcı Düzenle: sağdan soldan boşluk (tüm ekranlar, style-core’da kesin uygulansın) */

@@ -1831,13 +1831,13 @@ document.addEventListener('DOMContentLoaded', () => {
 // style-core.css ana/paylaşılan shell HTML ile yüklenir; taşıt lazy asset sürümünden bağımsızdır.
 // tasitlar loader (bu nesne) ile MEDISA_TASITLAR_MODULE_VERSION kendi aralarında eşit kalmalıdır.
 var MEDISA_MODULE_VERSIONS = {
-  tasitlar: '20261207.1',
-  notifications: '20261130.1',
-  raporlar: '20261106.1',
+  tasitlar: '20261208.2',
+  notifications: '20261208.2',
+  raporlar: '20261208.2',
   kayitJs: '20261015.3',
-  kayitCss: '20261015.3',
+  kayitCss: '20261208.2',
   ayarlarJs: '20261208.1',
-  ayarlarCss: '20261208.1',
+  ayarlarCss: '20261208.2',
   tasitlarYazici: '20261014.2',
   vehicleNotificationDomain: '20260817.2'
 };

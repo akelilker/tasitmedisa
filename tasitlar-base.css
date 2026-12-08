@@ -2830,12 +2830,14 @@ body:not(.dashboard-page):not(.login-page):not(.admin-report-page).modal-open #d
     padding: 0;
     transform: scale(1);
 }
-.vt-icon-btn:hover { 
-    color: var(--theme-color) !important; /* Kırmızı renk */
-    background: transparent !important; /* Arka plan yok */
-    border: none !important; /* Çerçeve yok */
-    border-radius: 0 !important;
-    transform: scale(1.2); /* Büyüsün */
+@media (hover: hover) and (pointer: fine) {
+    .vt-icon-btn:hover { 
+        color: var(--theme-color) !important; /* Kırmızı renk */
+        background: transparent !important; /* Arka plan yok */
+        border: none !important; /* Çerçeve yok */
+        border-radius: 0 !important;
+        transform: scale(1.2); /* Büyüsün */
+    }
 }
 .vt-icon-btn.active { color: var(--theme-color); }
 

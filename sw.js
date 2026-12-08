@@ -1,11 +1,11 @@
 // Service Worker - Medisa Taşıt Yönetim Sistemi
 // Version 2.15 - Güvenli offline okuma kabuğu
 
-const CACHE_VERSION = 'medisa-v2.424';
+const CACHE_VERSION = 'medisa-v2.425';
 // Statik/sayfa isteklerinde ağ bu sürede cevap vermezse önbellek kullanılır (API/PHP hariç)
 const NETWORK_TIMEOUT_MS = 3500;
 // Raporlar modülü (raporlar.js / raporlar.css): ana shell cache'inden ayrı; MEDISA_MODULE_VERSIONS.raporlar ile senkron tut
-const CACHE_RAPORLAR_VERSION = 'medisa-raporlar-20261106.1';
+const CACHE_RAPORLAR_VERSION = 'medisa-raporlar-20261208.2';
 
 function isRaporlarModuleAssetUrl(u) {
   return /\/raporlar\.(js|css)$/i.test(u.pathname);
@@ -23,8 +23,8 @@ function getBase() {
 const CACHE_FILES = [
   '/',
   '/index.html',
-  '/style-core.css?v=20261208.1',
-  '/script-core.js?v=20261208.1',
+  '/style-core.css?v=20261208.2',
+  '/script-core.js?v=20261208.2',
   '/data-manager.js?v=20261031.1',
   '/data-service.js?v=20261014.2',
   '/portal-session.js?v=20260731.3',
@@ -36,17 +36,17 @@ const CACHE_FILES = [
   '/icon/medisa-round-pwa-192.png',
   '/icon/marker.png?v=20260421.1',
   // Lazy modüller (offline): URL'ler script-core.js MEDISA_MODULE_VERSIONS loader'ı ile birebir aynı olmalı
-  '/tasitlar.js?v=20261207.1',
-  '/tasitlar-base.css?v=20261207.1',
-  '/tasitlar-extra.css?v=20261207.1',
+  '/tasitlar.js?v=20261208.2',
+  '/tasitlar-base.css?v=20261208.2',
+  '/tasitlar-extra.css?v=20261208.2',
   '/tasitlar-yazici.js?v=20261014.2',
-  '/notifications.js?v=20261130.1',
-  '/notifications.css?v=20261130.1',
+  '/notifications.js?v=20261208.2',
+  '/notifications.css?v=20261208.2',
   '/vehicle-notification-domain.js?v=20260817.2',
   '/kayit.js?v=20261015.3',
-  '/kayit.css?v=20261015.3',
+  '/kayit.css?v=20261208.2',
   '/ayarlar.js?v=20261208.1',
-  '/ayarlar.css?v=20261208.1',
+  '/ayarlar.css?v=20261208.2',
   // Kullanıcı paneli (driver) sayfaları ve kabuk/özellik dosyaları (driver-script.js MEDISA_DRIVER_ASSET_VERSIONS ile aynı)
   '/driver/index.html',
   '/driver/dashboard.html',
@@ -64,8 +64,8 @@ const CACHE_FILES = [
 ];
 // Raporlar modülü ayrı önbellekte tutulur (CACHE_RAPORLAR_VERSION)
 const CACHE_RAPORLAR_FILES = [
-  '/raporlar.js?v=20261106.1',
-  '/raporlar.css?v=20261106.1'
+  '/raporlar.js?v=20261208.2',
+  '/raporlar.css?v=20261208.2'
 ];
 
 // Install - Cache tüm dosyaları (hata toleranslı, subpath destekli)

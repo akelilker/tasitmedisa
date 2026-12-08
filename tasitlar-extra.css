@@ -417,10 +417,12 @@
   align-items: center;
 }
 
-.detail-assign-button-frameless:hover {
-  color: var(--theme-color);
-  animation: none; /* Hover'da animasyonu durdur */
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .detail-assign-button-frameless:hover {
+    color: var(--theme-color);
+    animation: none; /* Hover'da animasyonu durdur */
+    transform: scale(1.05);
+  }
 }
 
 .detail-archive-status-badge {
@@ -1724,9 +1726,11 @@
     flex-shrink: 0;
 }
 
-.detail-plate-row .history-add-event-btn:hover {
-    color: var(--theme-color); /* Renk değişmesin, aynı kırmızı kalacak */
-    transform: scale(1.08); /* Görsel olarak büyüt (sayfa kıpırdamasın diye transform kullanıldı) */
+@media (hover: hover) and (pointer: fine) {
+    .detail-plate-row .history-add-event-btn:hover {
+        color: var(--theme-color); /* Renk değişmesin, aynı kırmızı kalacak */
+        transform: scale(1.08); /* Görsel olarak büyüt (sayfa kıpırdamasın diye transform kullanıldı) */
+    }
 }
 
 .detail-plate-row .history-add-event-btn span {

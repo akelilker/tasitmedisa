@@ -197,7 +197,7 @@
 
 
 (function() {
-  const MEDISA_TASITLAR_MODULE_VERSION = '20261207.1';
+  const MEDISA_TASITLAR_MODULE_VERSION = '20261208.2';
   window.__medisaTasitlarModuleReady = false;
   window.__medisaTasitlarModuleVersion = MEDISA_TASITLAR_MODULE_VERSION;
 
@@ -9746,6 +9746,17 @@
         vehicleId: vehicleId,
         message: config.successMessage
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (window.updateNotifications) window.updateNotifications();
+        return completeDynamicEventSave({
+          modalType: config.modalType,
+          vehicleId: vehicleId,
+          message: config.successMessage
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   }
 
@@ -9813,7 +9824,7 @@
     vehicle.takografServis = servis;
 
     if (!vehicle.events) vehicle.events = [];
-    vehicle.events.unshift({
+    const event = {
       id: Date.now().toString(),
       type: 'takograf-kalibrasyon-guncelle',
       date: tarih,
@@ -9826,7 +9837,8 @@
         surucu: getEventPerformerName(vehicle),
         kaydeden: getRecorderDisplayName()
       }
-    });
+    };
+    vehicle.events.unshift(event);
 
     return writeVehicles(vehicles).then(function() {
       if (window.updateNotifications) window.updateNotifications();
@@ -9835,6 +9847,17 @@
         vehicleId: vehicleId,
         message: 'Takograf kalibrasyon bilgisi güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (window.updateNotifications) window.updateNotifications();
+        return completeDynamicEventSave({
+          modalType: 'takograf',
+          vehicleId: vehicleId,
+          message: 'Takograf kalibrasyon bilgisi güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -9873,7 +9896,7 @@
     vehicle.tasitKartiExpiryDate = bitisTarihi;
 
     if (!vehicle.events) vehicle.events = [];
-    vehicle.events.unshift({
+    const event = {
       id: Date.now().toString(),
       type: 'tasit-karti-guncelle',
       date: tarih,
@@ -9884,7 +9907,8 @@
         surucu: getEventPerformerName(vehicle),
         kaydeden: getRecorderDisplayName()
       }
-    });
+    };
+    vehicle.events.unshift(event);
 
     return writeVehicles(vehicles).then(function() {
       if (window.updateNotifications) window.updateNotifications();
@@ -9893,6 +9917,17 @@
         vehicleId: vehicleId,
         message: 'Taşıt Kartı bilgisi güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (window.updateNotifications) window.updateNotifications();
+        return completeDynamicEventSave({
+          modalType: 'tasitkarti',
+          vehicleId: vehicleId,
+          message: 'Taşıt Kartı bilgisi güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -9966,6 +10001,17 @@
         vehicleId: vehicleId,
         message: 'Muayene bilgisi güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (window.updateNotifications) window.updateNotifications();
+        return completeDynamicEventSave({
+          modalType: 'muayene',
+          vehicleId: vehicleId,
+          message: 'Muayene bilgisi güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -10005,6 +10051,16 @@
         vehicleId: vehicleId,
         message: config.successMessage
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: config.modalType,
+          vehicleId: vehicleId,
+          message: config.successMessage
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   }
 
@@ -10070,7 +10126,7 @@
 
     if (!vehicle.events) vehicle.events = [];
     // Tarihçede en yeni kayıt üstte (unshift).
-    vehicle.events.unshift({
+    const event = {
       id: Date.now().toString(),
       type: 'kasko-kodu-guncelle',
       date: formatDateForDisplay(new Date()),
@@ -10080,7 +10136,8 @@
         surucu: getEventPerformerName(vehicle),
         kaydeden: getRecorderDisplayName()
       }
-    });
+    };
+    vehicle.events.unshift(event);
 
     return writeVehicles(vehicles).then(function() {
       if (inputElement) inputElement.value = '';
@@ -10089,6 +10146,17 @@
         vehicleId: vehicleId,
         message: 'Kasko kodu güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (inputElement) inputElement.value = '';
+        return completeDynamicEventSave({
+          modalType: 'kaskokodu',
+          vehicleId: vehicleId,
+          message: 'Kasko kodu güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -10198,6 +10266,16 @@
         vehicleId: vehicleId,
         message: config.successMessage
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: config.modalType,
+          vehicleId: vehicleId,
+          message: config.successMessage
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   }
 
@@ -10268,6 +10346,17 @@
         vehicleId: vehicleId,
         message: 'Lastik durumu güncellendi.'
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        if (window.updateNotifications) window.updateNotifications();
+        return completeDynamicEventSave({
+          modalType: 'lastik',
+          vehicleId: vehicleId,
+          message: 'Lastik durumu güncellendi.'
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 
@@ -10393,6 +10482,21 @@
           && typeof window.openUserFormModal === 'function') {
           window.openUserFormModal(reminder.assignedUserId);
         }
+      }).catch(function(err) {
+        const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+        if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+          return completeDynamicEventSave({
+            modalType: 'sube',
+            vehicleId: vehicleId,
+            message: 'Şube değişikliği kaydedildi.'
+          }).then(function() {
+            if (reminder.remind && reminder.assignedUserId
+              && typeof window.openUserFormModal === 'function') {
+              window.openUserFormModal(reminder.assignedUserId);
+            }
+          });
+        }
+        window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
       });
     });
   };
@@ -10746,6 +10850,21 @@
           runSatisSozlesmesiPromptFlow(vehicleId);
         }
       });
+    }).catch(function(err) {
+      const freshVehicle = readVehicles().find(function(v) { return String(v.id) === String(vehicleId); });
+      if (freshVehicle && Array.isArray(freshVehicle.events) && freshVehicle.events.some(function(e) { return e && e.id === event.id; })) {
+        return completeDynamicEventSave({
+          modalType: 'satis',
+          vehicleId: vehicleId,
+          message: islemTuru === 'pert'
+            ? 'Taşıt pert işlemi kaydedildi. Taşıt arşive taşındı.'
+            : 'Taşıt satış işlemi kaydedildi.',
+          afterSuccess: function() {
+            runSatisSozlesmesiPromptFlow(vehicleId);
+          }
+        });
+      }
+      window.medisaInfo((err && err.message) || 'Kayıt başarısız.');
     });
   };
 

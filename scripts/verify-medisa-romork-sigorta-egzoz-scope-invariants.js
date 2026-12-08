@@ -139,15 +139,15 @@ test('notifications: kasko-kodu-guncelle activity message local formatter + fall
 test('asset pin chain bumped for changed runtime modules', function() {
   assert.match(coreSrc, /vehicleNotificationDomain:\s*'20260817\.2'/);
   assert.match(coreSrc, /kayitJs:\s*'20261015\.3'/);
-  assert.match(coreSrc, /notifications:\s*'20261130\.1'/);
-  assert.match(coreSrc, /tasitlar:\s*'20261207\.1'/);
+  assert.match(coreSrc, /notifications:\s*'20261208\.2'/);
+  assert.match(coreSrc, /tasitlar:\s*'20261208\.2'/);
   assert.match(coreSrc, /ayarlarJs:\s*'20261208\.1'/);
-  assert.match(coreSrc, /kayitCss:\s*'20261015\.3'/);
-  assert.match(tasitlarSrc, /MEDISA_TASITLAR_MODULE_VERSION = '20261207\.1'/);
+  assert.match(coreSrc, /kayitCss:\s*'20261208\.2'/);
+  assert.match(tasitlarSrc, /MEDISA_TASITLAR_MODULE_VERSION = '20261208\.2'/);
   assert.match(read('index.html'), /data-manager\.js\?v=20261031\.1/);
-  assert.match(read('index.html'), /script-core\.js\?v=20261208\.1/);
-  assert.match(read('sw.js'), /CACHE_VERSION = 'medisa-v2\.424'/);
-  assert.match(read('sw.js'), /'\/script-core\.js\?v=20261208\.1'/);
+  assert.match(read('index.html'), /script-core\.js\?v=20261208\.2/);
+  assert.match(read('sw.js'), /CACHE_VERSION = 'medisa-v2\.425'/);
+  assert.match(read('sw.js'), /'\/script-core\.js\?v=20261208\.2'/);
 });
 
 test('notification merge simulation: romork excludes sigorta/egzoz merges', function() {

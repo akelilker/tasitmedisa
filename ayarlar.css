@@ -867,20 +867,22 @@
     color: var(--theme-color, #e00000);
 }
 
-#required-documents-modal .required-k2-add-btn:hover,
-#required-documents-modal .required-k2-add-btn:focus-visible,
-#required-documents-modal .required-k2-add-btn:active {
-    color: var(--green-success, #28a745);
-    outline: none;
-    transform: scale(1.04);
-}
+@media (hover: hover) and (pointer: fine) {
+    #required-documents-modal .required-k2-add-btn:hover,
+    #required-documents-modal .required-k2-add-btn:focus-visible,
+    #required-documents-modal .required-k2-add-btn:active {
+        color: var(--green-success, #28a745);
+        outline: none;
+        transform: scale(1.04);
+    }
 
-#required-documents-modal .required-k2-remove-btn:hover,
-#required-documents-modal .required-k2-remove-btn:focus-visible,
-#required-documents-modal .required-k2-remove-btn:active {
-    color: var(--theme-color, #e00000);
-    outline: none;
-    transform: scale(1.04);
+    #required-documents-modal .required-k2-remove-btn:hover,
+    #required-documents-modal .required-k2-remove-btn:focus-visible,
+    #required-documents-modal .required-k2-remove-btn:active {
+        color: var(--theme-color, #e00000);
+        outline: none;
+        transform: scale(1.04);
+    }
 }
 
 #required-documents-modal .required-k2-add-btn[disabled],
@@ -1257,11 +1259,13 @@
     color: #ffffff;
 }
 
-#data-management-modal .data-management-text-btn:hover .data-management-action-icon,
-#data-management-modal .data-management-text-btn:focus-visible .data-management-action-icon {
-    opacity: 1;
-    transform: scale(1.05);
-    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.22));
+@media (hover: hover) and (pointer: fine) {
+    #data-management-modal .data-management-text-btn:hover .data-management-action-icon,
+    #data-management-modal .data-management-text-btn:focus-visible .data-management-action-icon {
+        opacity: 1;
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.22));
+    }
 }
 
 .data-management-text-btn:last-child { margin-bottom: 0; }
@@ -1902,9 +1906,11 @@
     box-sizing: border-box;
     overflow: hidden; /* İçerik taşmasını önle */
 }
-.settings-btn-delete:hover { 
-    transform: scale(1.05);
-    background: rgba(var(--theme-color-rgb), 0.1);
+@media (hover: hover) and (pointer: fine) {
+    .settings-btn-delete:hover { 
+        transform: scale(1.05);
+        background: rgba(var(--theme-color-rgb), 0.1);
+    }
 }
 
 /* Alt Menü (yalnız ayar dişlisi #settings-menu) */
