@@ -1836,8 +1836,8 @@ var MEDISA_MODULE_VERSIONS = {
   raporlar: '20261106.1',
   kayitJs: '20261015.3',
   kayitCss: '20261015.3',
-  ayarlarJs: '20261031.1',
-  ayarlarCss: '20261026.1',
+  ayarlarJs: '20261208.1',
+  ayarlarCss: '20261208.1',
   tasitlarYazici: '20261014.2',
   vehicleNotificationDomain: '20260817.2'
 };

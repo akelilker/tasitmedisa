@@ -227,6 +227,12 @@
                                     <div class="user-vehicles-search-wrap">
                                         <input type="text" id="user-vehicles-search" class="form-input user-vehicles-search-input" placeholder="Plaka İle Ara..." aria-label="Plaka İle Ara" oninput="if(window.handleUserVehiclesSearch) window.handleUserVehiclesSearch(this.value)">
                                     </div>
+                                    <button type="button" id="user-vehicles-close" class="medisa-boxed-select-close" aria-label="Kapat">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                                        </svg>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -3128,7 +3134,8 @@
       dropdown.setAttribute('aria-hidden', 'false');
       trigger.classList.add('user-vehicles-trigger-open');
       trigger.setAttribute('aria-expanded', 'true');
-      if (opts.focusSearch !== false && searchInput) searchInput.focus();
+      const isTouchDevice = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+      if (opts.focusSearch !== false && searchInput && !isTouchDevice) searchInput.focus({ preventScroll: true });
     }
 
     function toggleUserVehiclesDropdown(options) {
@@ -3187,6 +3194,14 @@
           if (ev.key !== 'Escape') return;
           ev.preventDefault();
           closeUserVehiclesDropdown({ focusTrigger: true });
+        });
+      }
+
+      const closeBtn = document.getElementById('user-vehicles-close');
+      if (closeBtn && !closeBtn.dataset.userVehiclesCloseBound) {
+        closeBtn.dataset.userVehiclesCloseBound = '1';
+        closeBtn.addEventListener('click', function() {
+          closeUserVehiclesDropdown();
         });
       }
 
